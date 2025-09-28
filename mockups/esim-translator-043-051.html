@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneMoment eSIM & Translator - Screens 043-051</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #4CAF50 0%, #2196F3 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container { max-width: 1800px; margin: 0 auto; }
+        h1 { color: white; text-align: center; margin-bottom: 10px; font-size: 2.5em; }
+        .subtitle { color: rgba(255,255,255,0.9); text-align: center; margin-bottom: 40px; }
+        .screens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(375px, 1fr));
+            gap: 30px;
+        }
+        .phone-mockup {
+            background: #000;
+            border-radius: 40px;
+            padding: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        .phone-mockup:hover { transform: translateY(-10px); }
+        .phone-screen {
+            background: white;
+            border-radius: 30px;
+            height: 700px;
+            overflow: hidden;
+            position: relative;
+        }
+        .screen-label {
+            color: white;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .content { padding: 20px; }
+        .header-bar {
+            background: linear-gradient(135deg, #4CAF50 0%, #2196F3 100%);
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .esim-card {
+            background: linear-gradient(135deg, #4CAF50 0%, #2196F3 100%);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .esim-card:hover { transform: scale(1.02); }
+        .country-item {
+            background: #f8f8f8;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .country-item:hover { background: #e8e8e8; }
+        .flag {
+            width: 40px;
+            height: 30px;
+            background: #ddd;
+            border-radius: 4px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .plan-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: white;
+        }
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .data-size {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        .price {
+            font-size: 20px;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .validity {
+            color: #666;
+            font-size: 14px;
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4CAF50 0%, #2196F3 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .translator-mode {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .mode-btn:hover { transform: scale(1.05); }
+        .mode-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .voice-wave {
+            height: 100px;
+            background: linear-gradient(to right, #667eea, #764ba2, #667eea);
+            margin: 30px 0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .language-selector {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0f0f0;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .lang-box {
+            text-align: center;
+            flex: 1;
+        }
+        .lang-flag {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        .swap-icon {
+            font-size: 24px;
+            color: #666;
+            cursor: pointer;
+        }
+        .text-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            resize: none;
+            margin-bottom: 15px;
+        }
+        .translation-result {
+            background: #f0f4ff;
+            border-radius: 12px;
+            padding: 15px;
+            min-height: 120px;
+            color: #333;
+        }
+        .history-item {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .original-text {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .translated-text {
+            color: #333;
+            font-weight: 500;
+        }
+        .activation-steps {
+            padding: 20px;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4CAF50 0%, #2196F3 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .step-text {
+            flex: 1;
+            color: #333;
+        }
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border: 2px solid #333;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #333;
+        }
+        .success-message {
+            background: #4CAF50;
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱🌍 eSIM и переводчик в комплекте</h1>
+        <p class="subtitle">Все 9 экранов для модулей eSIM и переводчика</p>
+        
+        <div class="screens-grid">
+            <!-- Screen 043: eSIM Marketplace -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="header-bar">📱 eSIM Marketplace</div>
+                    <div class="content">
+                        <div class="esim-card">
+                            <div style="font-size: 24px; margin-bottom: 10px;">🌍 Global Package</div>
+                            <div style="font-size: 18px;">200+ стран</div>
+                            <div style="opacity: 0.9;">Лучшая цена для путешественников</div>
+                            <div style="margin-top: 10px; font-size: 20px;">от $4.99</div>
+                        </div>
+                        
+                        <div class="esim-card" style="background: linear-gradient(135deg, #FF6B6B 0%, #FFD93D 100%);">
+                            <div style="font-size: 24px; margin-bottom: 10px;">🔥 Hot Deal</div>
+                            <div style="font-size: 18px;">Европа 30 дней</div>
+                            <div style="opacity: 0.9;">20GB всего за $19.99</div>
+                        </div>
+                        
+                        <div class="esim-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <div style="font-size: 24px; margin-bottom: 10px;">⚡ Quick Start</div>
+                            <div style="font-size: 18px;">Локальные тарифы</div>
+                            <div style="opacity: 0.9;">Активация за 2 минуты</div>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="screen-label">Screen 043: eSIM Marketplace</h3>
+            </div>
+            
+            <!-- Screen 044: Country Selection -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="header-bar">🌍 Выберите страну</div>
+                    <div class="content">
+                        <input type="text" placeholder="Поиск страны..." style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; margin-bottom: 20px;">
+                        
+                        <div class="country-item">
+                            <div class="flag">🇹🇷</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold;">Турция</div>
+                                <div style="color: #666; font-size: 14px;">от $3.99 / 1GB</div>
+                            </div>
+                            <div style="color: #4CAF50;">→</div>
+                        </div>
+                        
+                        <div class="country-item">
+                            <div class="flag">🇦🇪</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold;">ОАЭ</div>
+                                <div style="color: #666; font-size: 14px;">от $4.99 / 1GB</div>
+                            </div>
+                            <div style="color: #4CAF50;">→</div>
+                        </div>
+                        
+                        <div class="country-item">
+                            <div class="flag">🇹🇭</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold;">Таиланд</div>
+                                <div style="color: #666; font-size: 14px;">от $2.99 / 1GB</div>
+                            </div>
+                            <div style="color: #4CAF50;">→</div>
+                        </div>
+                        
+                        <div class="country-item">
+                            <div class="flag">🇪🇬</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold;">Египет</div>
+                                <div style="color: #666; font-size: 14px;">от $5.99 / 1GB</div>
+                            </div>
+                            <div style="color: #4CAF50;">→</div>
+                        </div>
+                        
+                        <div class="country-item">
+                            <div class="flag">🇬🇪</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold;">Грузия</div>
+                                <div style="color: #666; font-size: 14px;">от $3.49 / 1GB</div>
+                            </div>
+                            <div style="color: #4CAF50;">→</div>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="screen-label">Screen 044: Country Selection</h3>
+            </div>
+            
+            <!-- Screen 045: Data Plans -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="header-bar">🇹🇷 Турция - Тарифы</div>
+                    <div class="content">
+                        <div class="plan-card">
+                            <div class="plan-header">
+                                <div>
+                                    <div class="data-size">1 GB</div>
+                                    <div class="validity">7 дней</div>
+                                </div>
+                                <div class="price">$3.99</div>
+                            </div>
+                            <button class="btn-primary">Выбрать</button>
+                        </div>
+                        
+                        <div class="plan-card" style="border-color: #4CAF50;">
+                            <div style="background: #4CAF50; color: white; padding: 4px 8px; border-radius: 4px; display: inline-block; margin-bottom: 10px; font-size: 12px;">ПОПУЛЯРНЫЙ</div>
+                            <div class="plan-header">
+                                <div>
+                                    <div class="data-size">5 GB</div>
+                                    <div class="validity">30 дней</div>
+                                </div>
+                                <div class="price">$14.99</div>
+                            </div>
+                            <button class="btn-primary">Выбрать</button>
+                        </div>
+                        
+                        <div class="plan-card">
+                            <div class="plan-header">
+                                <div>
+                                    <div class="data-size">10 GB</div>
+                                    <div class="validity">30 дней</div>
+                                </div>
+                                <div class="price">$24.99</div>
+                            </div>
+                            <button class="btn-primary">Выбрать</button>
+                        </div>
+                        
+                        <div class="plan-card">
+                            <div class="plan-header">
+                                <div>
+                                    <div class="data-size">Unlimited</div>
+                                    <div class="validity">30 дней</div>
+                                </div>
+                                <div class="price">$49.99</div>
+                            </div>
+                            <button class="btn-primary">Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="screen-label">Screen 045: Data Plan Selection</h3>
+            </div>
+            
+            <!-- Screen 046: eSIM Purchase & Payment -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="header-bar">💳 Оплата</div>
+                    <div class="content">
+                        <div style="background: #f8f8f8; border-radius: 12px; padding: 15px; margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>Турция 5GB</span>
+                                <span style="font-weight: bold;">$14.99</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>Срок действия</span>
+                                <span>30 дней</span>
+                            </div>
+                            <div style="border-top: 1px solid #e0e0e0; padding-top: 10px; margin-top: 10px; display: flex; justify-content: space-between; font-size: 18px; font-weight: bold;">
+                                <span>Итого:</span>
+                                <span style="color: #4CAF50;">$14.99</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h3 style="margin-bottom: 15px;">Способ оплаты</h3>
+                            <div style="background: white; border: 2px solid #4CAF50; border-radius: 12px; padding: 15px; margin-bottom: 10px; display: flex; align-items: center;">
+                                <div style="font-size: 24px; margin-right: 15px;">💳</div>
+                                <div style="flex: 1;">
+                                    <div>Банковская карта</div>
+                                    <div style="color: #666; font-size: 14px;">•••• 4242</div>
+                                </div>
+                                <div style="color: #4CAF50;">✓</div>
+                            </div>
+                            
+                            <div style="background: #f8f8f8; border-radius: 12px; padding: 15px; margin-bottom: 10px; display: flex; align-items: center;">
+                                <div style="font-size: 24px; margin-right: 15px;">💎</div>
+                                <div style="flex: 1;">TON Wallet</div>
+                            </div>
+                            
+                            <div style="background: #f8f8f8; border-radius: 12px; padding: 15px; display: flex; align-items: center;">
+                                <div style="font-size: 24px; margin-right: 15px;">🍎</div>
+                                <div style="flex: 1;">Apple Pay</div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary">Оплатить $14.99</button>
+                    </div>
+                </div>
+                <h3 class="screen-label">Screen 046: eSIM Purchase</h3>
+            </div>
+            
+            <!-- Screen 047: eSIM Activation -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="header-bar">⚙️ Активация eSIM</div>
+                    <div class="activation-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Откройте Настройки → Сотовая связь</div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Нажмите "Добавить eSIM"</div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Отсканируйте QR-код:</div>
+                        </div>
+                        
+                        <div class="qr-code">QR</div>
+                        
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Дождитесь активации (1-2 минуты)</div>
+                        </div>
+                        
+                        <div class="success-message">
+                            <div style="font-size: 24px; margin-bottom: 10px;">✅</div>
+                            <div style="font-size: 18px; font-weight: bold;">eSIM активирована!</div>
+                            <div style="margin-top: 10px;">Приятного путешествия!</div>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="screen-label">Screen 047: eSIM Activation</h3>
+            </div>
+            
+            <!-- Screen 048: Voice Translator -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="header-bar">🎙️ Голосовой переводчик</div>
+                    <div class="content">
+                        <div class="language-selector">
+                            <div class="lang-box">
+                                <div class="lang-flag">🇷🇺</div>
+                                <div>Русский</div>
+                            </div>
+                            <div class="swap-icon">⇄</div>
+                            <div class="lang-box">
+                                <div class="lang-flag">🇹🇷</div>
+                                <div>Турецкий</div>
+                            </div>
+                        </div>
+                        
+                        <div class="voice-wave">
+                            <div style="font-size: 48px;">🎤</div>
+                        </div>
+                        
+                        <div style="text-align: center; color: #666; margin: 20px 0;">
+                            Нажмите и говорите...
+                        </div>
+                        
+                        <div style="background: #f0f0f0; border-radius: 12px; padding: 15px; margin-bottom: 15px;">
+                            <div style="color: #666; font-size: 12px; margin-bottom: 5px;">Вы сказали:</div>
+                            <div style="color: #333; font-size: 16px;">Где находится ближайший ресторан?</div>
+                        </div>
+                        
+                        <div style="background: #e8f5e9; border-radius: 12px; padding: 15px;">
+                            <div style="color: #4CAF50; font-size: 12px; margin-bottom: 5px;">Перевод:</div>
+                            <div style="color: #333; font-size: 16px;">En yakın restoran nerede?</div>
+                            <div style="margin-top: 10px;">
+                                <button style="background: #4CAF50; color: white; border: none; padding: 8px 16px; border-radius: 8px; margin-right: 10px;">🔊 Воспроизвести</button>
+                                <button style="background: #2196F3; color: white; border: none; padding: 8px 16px; border-radius: 8px;">📋 Копировать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="screen-label">Screen 048: Voice Translator</h3>
+            </div>
+            
+            <!-- Screen 049: Text Translator -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="header-bar">⌨️ Текстовый переводчик</div>
+                    <div class="content">
+                        <div class="language-selector">
+                            <div class="lang-box">
+                                <div class="lang-flag">🇷🇺</div>
+                                <div>Русский</div>
+                            </div>
+                            <div class="swap-icon">⇄</div>
+                            <div class="lang-box">
+                                <div class="lang-flag">🇬🇧</div>
+                                <div>English</div>
+                            </div>
+                        </div>
+                        
+                        <textarea class="text-input" placeholder="Введите текст для перевода...">Добро пожаловать в OneMoment - ваш персональный помощник в путешествиях!</textarea>
+                        
+                        <button class="btn-primary">Перевести</button>
+                        
+                        <div class="translation-result" style="margin-top: 15px;">
+                            <div style="color: #666; font-size: 12px; margin-bottom: 10px;">Перевод:</div>
+                            <div>Welcome to OneMoment - your personal travel assistant!</div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button style="flex: 1; padding: 12px; background: #f0f0f0; border: none; border-radius: 8px;">📋 Копировать</button>
+                            <button style="flex: 1; padding: 12px; background: #f0f0f0; border: none; border-radius: 8px;">🔊 Озвучить</button>
+                            <button style="flex: 1; padding: 12px; background: #f0f0f0; border: none; border-radius: 8px;">⭐ Сохранить</button>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="screen-label">Screen 049: Text Translator</h3>
+            </div>
+            
+            <!-- Screen 050: Camera Translator -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="header-bar">📷 Перевод с камеры</div>
+                    <div style="background: #000; height: 400px; position: relative; display: flex; align-items: center; justify-content: center;">
+                        <div style="color: white; font-size: 48px;">📷</div>
+                        <div style="position: absolute; border: 2px dashed #4CAF50; width: 80%; height: 100px; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                            <div style="position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: #4CAF50; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px;">
+                                Наведите на текст
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content" style="padding-top: 0;">
+                        <div style="background: #f0f4ff; border-radius: 12px; padding: 15px; margin-top: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: #666; font-size: 12px;">Распознано:</span>
+                                <span style="color: #666; font-size: 12px;">🇹🇷 Турецкий</span>
+                            </div>
+                            <div style="color: #333; margin-bottom: 10px;">Hoş geldiniz!</div>
+                            <div style="border-top: 1px solid #e0e0e0; padding-top: 10px; color: #4CAF50;">
+                                Добро пожаловать!
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button style="flex: 1; padding: 12px; background: #4CAF50; color: white; border: none; border-radius: 8px;">📸 Снимок</button>
+                            <button style="flex: 1; padding: 12px; background: #2196F3; color: white; border: none; border-radius: 8px;">📝 Весь текст</button>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="screen-label">Screen 050: Camera Translator</h3>
+            </div>
+            
+            <!-- Screen 051: Translation History -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="header-bar">📚 История переводов</div>
+                    <div class="content">
+                        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                            <button style="flex: 1; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 8px;">Все</button>
+                            <button style="flex: 1; padding: 10px; background: #f0f0f0; border: none; border-radius: 8px;">Голос</button>
+                            <button style="flex: 1; padding: 10px; background: #f0f0f0; border: none; border-radius: 8px;">Текст</button>
+                            <button style="flex: 1; padding: 10px; background: #f0f0f0; border: none; border-radius: 8px;">Камера</button>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: #4CAF50; font-size: 12px;">🎤 Голосовой</span>
+                                <span style="color: #999; font-size: 12px;">2 мин назад</span>
+                            </div>
+                            <div class="original-text">🇷🇺 Где находится ближайший ресторан?</div>
+                            <div class="translated-text">🇹🇷 En yakın restoran nerede?</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: #2196F3; font-size: 12px;">⌨️ Текстовый</span>
+                                <span style="color: #999; font-size: 12px;">15 мин назад</span>
+                            </div>
+                            <div class="original-text">🇷🇺 Сколько это стоит?</div>
+                            <div class="translated-text">🇬🇧 How much does it cost?</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: #FF6B6B; font-size: 12px;">📷 Камера</span>
+                                <span style="color: #999; font-size: 12px;">1 час назад</span>
+                            </div>
+                            <div class="original-text">🇹🇷 Hoş geldiniz!</div>
+                            <div class="translated-text">🇷🇺 Добро пожаловать!</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: #4CAF50; font-size: 12px;">🎤 Голосовой</span>
+                                <span style="color: #999; font-size: 12px;">2 часа назад</span>
+                            </div>
+                            <div class="original-text">🇷🇺 Спасибо большое!</div>
+                            <div class="translated-text">🇹🇷 Çok teşekkür ederim!</div>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="screen-label">Screen 051: Translation History</h3>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

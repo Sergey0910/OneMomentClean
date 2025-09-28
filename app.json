@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "OneMoment",
+    "slug": "onemoment",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#1a1a2e",
+    "primaryColor": "#0f3460",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.onemoment.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Приложение использует камеру для сканирования QR-кодов"
+      }
+    },
+    "android": {
+      "package": "com.onemoment.app",
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-barcode-scanner"
+    ]
+  }
+}

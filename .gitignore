@@ -1,0 +1,83 @@
+# OneMoment SuperApp .gitignore
+
+# Dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# React Native
+.expo/
+dist/
+*.jsbundle
+
+# iOS
+ios/Pods/
+ios/build/
+ios/*.xcworkspace
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcuserstate
+project.xcworkspace/
+xcuserdata/
+
+# Android
+android/build/
+android/gradle/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+android/.gradle/
+android/*.iml
+android/app/build/
+*.keystore
+!debug.keystore
+
+# Testing
+coverage/
+.nyc_output/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Build
+build/
+dist/
+.next/
+out/
+
+# Temporary
+tmp/
+temp/
+.cache/
+
+# Old screens backup
+screens-old/
+81_screens_backup/
+
+# Personal notes
+NOTES.md
+TODO.md
+
+# Secrets and sensitive data
+n8n-automation/
+n8n/
+*.env
+.env.*
+**/secrets/
+**/credentials/
